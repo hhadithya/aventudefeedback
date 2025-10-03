@@ -94,8 +94,8 @@ export default function Home() {
       <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-start px-2 sm:px-4 md:px-8 py-2 sm:py-3 md:py-6 relative z-10 overflow-hidden">
         <div className="max-w-6xl mx-auto w-full h-full flex flex-col">
           {/* Header - Fixed Space */}
-          <div className="flex-shrink-0 mb-1 sm:mb-2 md:mb-6 mt-6">
-            <h2 className="mb-2 text-xl md:text-3xl lg:text-4xl xl:text-5xl font-semibold text-center text-[#081F42] leading-tight">
+          <div className="flex-shrink-0 mb-1 sm:mb-2 md:mb-4 mt-5">
+            <h2 className="text-xl md:text-3xl lg:text-4xl xl:text-5xl font-semibold text-center text-[#081F42] leading-tight">
               Thoughts That Shaped<br className="md:hidden" /> the Day
             </h2>
           </div>
@@ -114,7 +114,7 @@ export default function Home() {
           </div>
 
           {/* Navigation - Guaranteed Space at Bottom */}
-          <div className="flex-shrink-0 w-full min-h-[24px] sm:min-h-[32px] md:min-h-[50px]">
+          <div className="flex-shrink-0 w-full min-h-[24px] sm:min-h-[32px] md:min-h-[50px] pt-12">
             {/* Mobile: Only Page Indicators (Center) | Desktop: Indicators + Arrow Buttons */}
             <div className="flex items-center justify-center md:justify-between w-full relative z-20">
               {/* Empty space for balance - Desktop only */}
@@ -141,7 +141,7 @@ export default function Home() {
                 <button
                   onClick={handlePrevious}
                   disabled={currentPage === 0}
-                  className="group flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
+                  className="group flex items-center justify-center w-10 h-10 md:w-10 md:h-10 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
                   aria-label="Previous page"
                 >
                   <svg
@@ -160,7 +160,7 @@ export default function Home() {
                 <button
                   onClick={handleNext}
                   disabled={currentPage === totalPages - 1}
-                  className="group flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
+                  className="group flex items-center justify-center w-10 h-10 md:w-10 md:h-10 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
                   aria-label="Next page"
                 >
                   <svg

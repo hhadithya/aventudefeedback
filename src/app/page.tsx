@@ -87,7 +87,7 @@ export default function Home() {
           </div>
           
           {/* Cards Grid - Controlled Height */}
-          <div className="flex-1 mb-4 md:mb-6 min-h-0">
+          <div className="flex-1 mb-2 md:mb-4 min-h-0">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-6 w-full h-full p-2 md:p-4 pr-0 md:pr-0 content-start">
               {currentFeedback.map((feedback, index) => (
                 <FeedbackCard
@@ -100,7 +100,7 @@ export default function Home() {
           </div>
 
           {/* Navigation - Guaranteed Space at Bottom */}
-          <div className="flex-shrink-0 w-full flex flex-col items-center gap-2 md:gap-3 pb-2 min-h-[60px] md:min-h-[80px]">
+          <div className="flex-shrink-0 w-full flex flex-col items-center gap-1 md:gap-2 pb-2 min-h-[60px] md:min-h-[80px]">
             {/* Navigation Buttons */}
             <div className="flex items-center justify-end gap-3 md:gap-4 w-full relative z-20">
             <button

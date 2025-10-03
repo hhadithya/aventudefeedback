@@ -23,7 +23,7 @@ export default function Home() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  const cardsPerPage = isMobile ? 3 : 6;
+  const cardsPerPage = isMobile ? 6 : 6;
   const totalPages = Math.ceil(feedbackData.length / cardsPerPage);
 
   const currentFeedback = feedbackData.slice(
@@ -91,18 +91,18 @@ export default function Home() {
       </section>
 
       {/* Feedback Section - Full Screen */}
-      <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-start px-4 md:px-8 py-3 md:py-6 relative z-10 overflow-hidden">
+      <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-start px-2 sm:px-4 md:px-8 py-2 sm:py-3 md:py-6 relative z-10 overflow-hidden">
         <div className="max-w-6xl mx-auto w-full h-full flex flex-col">
           {/* Header - Fixed Space */}
-          <div className="flex-shrink-0 mb-2 md:mb-6">
+          <div className="flex-shrink-0 mb-1 sm:mb-2 md:mb-6">
             <h2 className="text-xl md:text-3xl lg:text-4xl xl:text-5xl font-semibold text-center text-[#081F42] leading-tight">
               Thoughts That Shaped<br className="md:hidden" /> the Day
             </h2>
           </div>
           
           {/* Cards Grid - Controlled Height */}
-          <div className="flex-1 mb-3 md:mb-0 min-h-0">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-6 w-full h-full p-2 md:p-4 pr-0 md:pr-0 content-start">
+          <div className="flex-1 min-h-0 overflow-y-auto md:overflow-y-visible">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-6 w-full h-full p-1 sm:p-2 md:p-4 pr-0 md:pr-0 content-start">
               {currentFeedback.map((feedback, index) => (
                 <FeedbackCard
                   key={feedback.id}
@@ -114,7 +114,7 @@ export default function Home() {
           </div>
 
           {/* Navigation - Guaranteed Space at Bottom */}
-          <div className="flex-shrink-0 w-full pb-2 min-h-[40px] md:min-h-[50px]">
+          <div className="flex-shrink-0 w-full min-h-[24px] sm:min-h-[32px] md:min-h-[50px]">
             {/* Mobile: Only Page Indicators (Center) | Desktop: Indicators + Arrow Buttons */}
             <div className="flex items-center justify-center md:justify-between w-full relative z-20">
               {/* Empty space for balance - Desktop only */}

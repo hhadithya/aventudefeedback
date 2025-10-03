@@ -114,7 +114,7 @@ export default function Home() {
           </div>
 
           {/* Navigation - Guaranteed Space at Bottom */}
-          <div className="flex-shrink-0 w-full min-h-[24px] sm:min-h-[32px] md:min-h-[50px] md:pt-12 lg:pt-0">
+          <div className="flex-shrink-0 w-full min-h-[24px] sm:min-h-[32px] md:min-h-[50px] md:pt-12 lg:pt-0 sm:pt-0">
             {/* Mobile: Only Page Indicators (Center) | Desktop: Indicators + Arrow Buttons */}
             <div className="flex items-center justify-center md:justify-between w-full relative z-20">
               {/* Empty space for balance - Desktop only */}

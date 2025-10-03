@@ -80,7 +80,7 @@ const FeedbackCard = ({ feedback, index }: FeedbackCardProps) => {
           rotateX: 2,
           transition: { duration: 0.3 }
         }}
-        className="bg-white/40 backdrop-blur-xl border border-white/50 rounded-2xl p-3 md:p-5 shadow-lg hover:shadow-2xl transition-shadow duration-300 relative overflow-hidden group h-[175px] md:h-[210px] flex flex-col"
+        className="bg-white/40 backdrop-blur-xl border border-white/50 rounded-2xl p-4 md:p-5 shadow-lg hover:shadow-2xl transition-shadow duration-300 relative overflow-hidden group h-[165px] md:h-[210px] flex flex-col"
         style={{
           transformStyle: 'preserve-3d',
           perspective: '1000px',

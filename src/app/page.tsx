@@ -155,7 +155,7 @@ export default function Home() {
 
       {/* Footer Section - Full Screen */}
       <section className="snap-start snap-always h-[100vh] flex flex-col items-end justify-end relative z-10">
-        <div className="w-full bg-white/40 backdrop-blur-xl border-t border-white/50 rounded-t-[60px] shadow-2xl p-12 md:p-16">
+        <div className="w-full bg-white/40 backdrop-blur-xl border-t border-white/50 rounded-t-[50px] shadow-2xl p-12 md:p-16">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8 max-w-7xl mx-auto">
             
             {/* Left Side - Content */}
@@ -178,7 +178,7 @@ export default function Home() {
                 </p>
                 
                 <p className="text-xl md:text-2xl font-bold bg-gradient-to-r from-[#df3552] via-[#9c3066] to-[#663592] bg-clip-text text-transparent">
-                  Batch 22
+                  FIT 22
                 </p>
                 
                 <p className="text-sm text-gray-700">

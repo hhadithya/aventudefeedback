@@ -97,7 +97,7 @@ const LoadingAnimation = () => {
       {/* Loading Text */}
       <div ref={textRef} className="flex flex-col items-center gap-3">
         <p className="text-gray-600 text-lg font-light tracking-widest">
-          Loading Experience
+          Gathering voices, shaping stories...
         </p>
         
         {/* Progress Dots */}

@@ -35,24 +35,24 @@ export default function Home() {
       <FloatingCircles />
       
       {/* Header Section - Full Screen */}
-      <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-center px-8 relative">
-        <div className="relative z-10 text-center max-w-4xl mx-auto">
-          <div className="mb-8">
+      <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-center px-4 md:px-8 relative overflow-hidden">
+        <div className="relative z-20 text-center max-w-4xl mx-auto">
+          <div className="mb-6 md:mb-8">
             <Image
               src="/Images/logo.png"
               alt="Aventude Logo"
-              width={300}
-              height={100}
+              width={200}
+              height={67}
               priority
-              className="mx-auto"
+              className="mx-auto w-[200px] md:w-[300px] h-auto"
             />
           </div>
           
-          <h2 className="text-3xl md:text-4xl font-light mb-8 text-gray-900">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-light mb-6 md:mb-8 text-gray-900 px-4">
             Software Engineering in the AI Era
           </h2>
           
-          <p className="text-xl text-gray-800 mb-16 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base md:text-lg lg:text-xl text-gray-800 mb-12 md:mb-16 max-w-2xl mx-auto leading-relaxed px-4">
             Transforming the future of software development through cutting-edge AI integration and hands-on learning experiences.
           </p>
         </div>
@@ -77,14 +77,14 @@ export default function Home() {
       </section>
 
       {/* Feedback Section - Full Screen */}
-      <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-center px-8 py-6 relative z-10">
-        <div className="max-w-6xl mx-auto w-full flex flex-col items-center">
-          <h2 className="text-4xl md:text-5xl font-semibold text-center mb-8 text-[#081F42]">
+      <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-center px-4 md:px-8 py-4 md:py-6 relative z-10 overflow-hidden">
+        <div className="max-w-6xl mx-auto w-full flex flex-col items-center h-full justify-center">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-semibold text-center mb-4 md:mb-6 lg:mb-8 text-[#081F42]">
             Thoughts That Shaped the Day
           </h2>
           
           {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6 w-full">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 lg:gap-6 mb-3 md:mb-4 lg:mb-6 w-full max-h-[60vh] md:max-h-[65vh]">
             {currentFeedback.map((feedback, index) => (
               <FeedbackCard
                 key={feedback.id}
@@ -95,15 +95,15 @@ export default function Home() {
           </div>
 
           {/* Navigation Buttons */}
-          <div className="flex items-center justify-end gap-4 w-full mb-4">
+          <div className="flex items-center justify-end gap-3 md:gap-4 w-full mb-2 md:mb-4">
             <button
               onClick={handlePrevious}
               disabled={currentPage === 0}
-              className="group flex items-center justify-center w-12 h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
+              className="group flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
               aria-label="Previous page"
             >
               <svg
-                className="w-5 h-5 text-gray-700 group-hover:-translate-x-1 transition-transform duration-300"
+                className="w-4 h-4 md:w-5 md:h-5 text-gray-700 group-hover:-translate-x-1 transition-transform duration-300"
                 fill="none"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -118,11 +118,11 @@ export default function Home() {
             <button
               onClick={handleNext}
               disabled={currentPage === totalPages - 1}
-              className="group flex items-center justify-center w-12 h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
+              className="group flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
               aria-label="Next page"
             >
               <svg
-                className="w-5 h-5 text-gray-700 group-hover:translate-x-1 transition-transform duration-300"
+                className="w-4 h-4 md:w-5 md:h-5 text-gray-700 group-hover:translate-x-1 transition-transform duration-300"
                 fill="none"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -155,16 +155,16 @@ export default function Home() {
 
       {/* Footer Section - Full Screen */}
       <section className="snap-start snap-always h-[100vh] flex flex-col items-end justify-end relative z-10">
-        <div className="w-full bg-white/40 backdrop-blur-xl border-t border-white/50 rounded-t-[50px] shadow-2xl p-12 md:p-16">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-8 max-w-7xl mx-auto">
+        <div className="w-full bg-white/40 backdrop-blur-xl border-t border-white/50 rounded-t-[30px] md:rounded-t-[50px] shadow-2xl p-6 md:p-12 lg:p-16">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 max-w-7xl mx-auto">
             
             {/* Left Side - Content */}
-            <div className="flex-1 text-left">
-              <h2 className="text-3xl md:text-4xl font-semibold mb-4 text-gray-900">
+            <div className="flex-1 text-center md:text-left">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-3 md:mb-4 text-gray-900">
                 With Gratitude
               </h2>
               
-              <div className="space-y-3 text-base text-gray-700 leading-relaxed max-w-2xl">
+              <div className="space-y-2 md:space-y-3 text-sm md:text-base text-gray-700 leading-relaxed max-w-2xl mx-auto md:mx-0">
                 <p>
                   We extend our heartfelt gratitude to the <span className="font-semibold text-gray-900">Aventude team</span> for organizing this incredible workshop on Software Engineering in the AI Era.
                 </p>
@@ -173,22 +173,22 @@ export default function Home() {
                   Your dedication, expertise, and passion for empowering the next generation of engineers have truly inspired us.
                 </p>
                 
-                <p className="text-lg font-semibold text-gray-900 pt-3">
+                <p className="text-base md:text-lg font-semibold text-gray-900 pt-2 md:pt-3">
                   Thank you, from the hearts of
                 </p>
                 
-                <p className="text-xl md:text-2xl font-bold bg-gradient-to-r from-[#df3552] via-[#9c3066] to-[#663592] bg-clip-text text-transparent">
+                <p className="text-lg md:text-xl lg:text-2xl font-bold bg-gradient-to-r from-[#df3552] via-[#9c3066] to-[#663592] bg-clip-text text-transparent">
                   FIT 22
                 </p>
                 
-                <p className="text-sm text-gray-700">
+                <p className="text-xs md:text-sm text-gray-700">
                   Faculty of Information Technology<br />
                   University of Moratuwa
                 </p>
               </div>
 
               {/* Decorative Elements */}
-              <div className="mt-6 flex gap-2">
+              <div className="mt-4 md:mt-6 flex gap-2 justify-center md:justify-start">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <div
                     key={i}
@@ -209,7 +209,7 @@ export default function Home() {
                 alt="B22 Batch Logo"
                 width={280}
                 height={280}
-                className="object-contain"
+                className="object-contain w-[150px] md:w-[200px] lg:w-[280px] h-auto"
               />
             </div>
 

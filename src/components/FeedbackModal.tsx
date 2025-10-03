@@ -49,7 +49,7 @@ const FeedbackModal = ({ isOpen, onClose, feedback }: FeedbackModalProps) => {
           />
 
           {/* Modal */}
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 pointer-events-none">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 30 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -60,7 +60,7 @@ const FeedbackModal = ({ isOpen, onClose, feedback }: FeedbackModalProps) => {
                 stiffness: 300,
                 mass: 0.8,
               }}
-              className="bg-white/90 backdrop-blur-2xl border border-white/50 rounded-3xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-hidden pointer-events-auto relative"
+              className="bg-white/90 backdrop-blur-2xl border border-white/50 rounded-2xl md:rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] md:max-h-[80vh] overflow-hidden pointer-events-auto relative"
             >
               {/* Close button */}
               <motion.button
@@ -70,11 +70,11 @@ const FeedbackModal = ({ isOpen, onClose, feedback }: FeedbackModalProps) => {
                 whileHover={{ scale: 1.1, rotate: 90 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={onClose}
-                className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-white/40 hover:bg-white/60 backdrop-blur-xl border border-white/50 transition-colors duration-200 z-10"
+                className="absolute top-3 right-3 md:top-4 md:right-4 w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-white/40 hover:bg-white/60 backdrop-blur-xl border border-white/50 transition-colors duration-200 z-10"
                 aria-label="Close modal"
               >
                 <svg
-                  className="w-5 h-5 text-gray-700"
+                  className="w-4 h-4 md:w-5 md:h-5 text-gray-700"
                   fill="none"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -91,7 +91,7 @@ const FeedbackModal = ({ isOpen, onClose, feedback }: FeedbackModalProps) => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1, duration: 0.4, ease: 'easeOut' }}
-                className="p-8 overflow-y-auto max-h-[80vh]"
+                className="p-5 md:p-8 overflow-y-auto max-h-[85vh] md:max-h-[80vh]"
               >
                 {/* Decorative gradient */}
                 <motion.div
@@ -101,12 +101,12 @@ const FeedbackModal = ({ isOpen, onClose, feedback }: FeedbackModalProps) => {
                   className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#df3552] via-[#9c3066] to-[#663592] origin-left"
                 ></motion.div>
 
-                <div className="pt-4">
+                <div className="pt-3 md:pt-4">
                   <motion.h3
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.2, duration: 0.4, ease: 'easeOut' }}
-                    className="text-2xl font-semibold text-gray-900 mb-6"
+                    className="text-xl md:text-2xl font-semibold text-gray-900 mb-4 md:mb-6"
                   >
                     {feedback.name}
                   </motion.h3>
@@ -115,9 +115,9 @@ const FeedbackModal = ({ isOpen, onClose, feedback }: FeedbackModalProps) => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.3, duration: 0.5, ease: 'easeOut' }}
-                    className="prose prose-lg max-w-none"
+                    className="prose prose-base md:prose-lg max-w-none"
                   >
-                    <p className="text-gray-700 text-lg leading-relaxed whitespace-pre-wrap">
+                    <p className="text-gray-700 text-base md:text-lg leading-relaxed whitespace-pre-wrap">
                       &ldquo;{feedback.quote}&rdquo;
                     </p>
                   </motion.div>

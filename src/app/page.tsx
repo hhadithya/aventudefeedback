@@ -23,11 +23,11 @@ export default function Home() {
             />
           </div>
           
-          <h2 className="text-3xl md:text-4xl font-light mb-8 text-gray-700">
+          <h2 className="text-3xl md:text-4xl font-light mb-8 text-gray-900">
             Software Engineering in the AI Era
           </h2>
           
-          <p className="text-xl text-gray-600 mb-16 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl text-gray-800 mb-16 max-w-2xl mx-auto leading-relaxed">
             Transforming the future of software development through cutting-edge AI integration and hands-on learning experiences.
           </p>
         </div>

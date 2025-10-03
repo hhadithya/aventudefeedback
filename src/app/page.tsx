@@ -76,80 +76,79 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Feedback Section - Full Screen with Internal Scroll */}
-      <section className="snap-start snap-always h-[100vh] flex flex-col px-8 py-8 relative z-10 overflow-hidden">
-        <div className="max-w-6xl mx-auto w-full h-full flex flex-col">
-          <h2 className="text-4xl md:text-5xl font-semibold text-center mb-8 text-gray-900 flex-shrink-0">
+      {/* Feedback Section - Full Screen */}
+      <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-center px-8 py-6 relative z-10">
+        <div className="max-w-6xl mx-auto w-full flex flex-col items-center">
+          <h2 className="text-4xl md:text-5xl font-semibold text-center mb-8 text-[#081F42]">
             Thoughts That Shaped the Day
           </h2>
           
-          <div className="flex-1 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-8">
-              {currentFeedback.map((feedback, index) => (
-                <FeedbackCard
-                  key={feedback.id}
-                  feedback={feedback}
-                  index={index}
-                />
-              ))}
-            </div>
+          {/* Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6 w-full">
+            {currentFeedback.map((feedback, index) => (
+              <FeedbackCard
+                key={feedback.id}
+                feedback={feedback}
+                index={index}
+              />
+            ))}
+          </div>
 
-            {/* Navigation Buttons */}
-            <div className="flex items-center justify-end gap-4 pb-4">
-              <button
-                onClick={handlePrevious}
-                disabled={currentPage === 0}
-                className="group flex items-center justify-center w-12 h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
-                aria-label="Previous page"
+          {/* Navigation Buttons */}
+          <div className="flex items-center justify-end gap-4 w-full mb-4">
+            <button
+              onClick={handlePrevious}
+              disabled={currentPage === 0}
+              className="group flex items-center justify-center w-12 h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
+              aria-label="Previous page"
+            >
+              <svg
+                className="w-5 h-5 text-gray-700 group-hover:-translate-x-1 transition-transform duration-300"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
               >
-                <svg
-                  className="w-5 h-5 text-gray-700 group-hover:-translate-x-1 transition-transform duration-300"
-                  fill="none"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path d="M15 19l-7-7 7-7"></path>
-                </svg>
-              </button>
+                <path d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
 
-              <button
-                onClick={handleNext}
-                disabled={currentPage === totalPages - 1}
-                className="group flex items-center justify-center w-12 h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
-                aria-label="Next page"
+            <button
+              onClick={handleNext}
+              disabled={currentPage === totalPages - 1}
+              className="group flex items-center justify-center w-12 h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
+              aria-label="Next page"
+            >
+              <svg
+                className="w-5 h-5 text-gray-700 group-hover:translate-x-1 transition-transform duration-300"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
               >
-                <svg
-                  className="w-5 h-5 text-gray-700 group-hover:translate-x-1 transition-transform duration-300"
-                  fill="none"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path d="M9 5l7 7-7 7"></path>
-                </svg>
-              </button>
-            </div>
+                <path d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
 
-            {/* Page Indicator */}
-            <div className="flex justify-center gap-2 pb-8">
-              {Array.from({ length: totalPages }).map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentPage(index)}
-                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                    index === currentPage
-                      ? 'bg-gray-800 w-8'
-                      : 'bg-gray-400 hover:bg-gray-600'
-                  }`}
-                  aria-label={`Go to page ${index + 1}`}
-                />
-              ))}
-            </div>
+          {/* Page Indicator */}
+          <div className="flex justify-center gap-2">
+            {Array.from({ length: totalPages }).map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentPage(index)}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                  index === currentPage
+                    ? 'bg-[#081F42] w-8'
+                    : 'bg-gray-400 hover:bg-gray-600'
+                }`}
+                aria-label={`Go to page ${index + 1}`}
+              />
+            ))}
           </div>
         </div>
       </section>

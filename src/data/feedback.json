@@ -1,9 +1,8 @@
-[
-  {
-    "id": 1,
-    "name": "Maleesha Nuwanthi",
-    "quote": "The session was really nice, very entertaining as well as very helpful. Thank you so much Aventude team!"
-  },
+[ {
+  "id": 1,
+  "name": "Harindu Hadithya",
+  "quote": "I truly appreciate the opportunity to be part of this workshop. As a student, the way the session was conducted felt very different and it was an absolutely unique experience compared to the usual. On the other hand, as the Batch Representative, I am also really happy that I had the chance to coordinate such an amazing workshop, giving my colleagues the opportunity to gain new experiences and improve their skills as a team, even with peers they may not have worked closely with before.\n\nDuring the coordination process, I also noticed some of the company’s designs, especially on the website, that caught my attention with their glassmorphism-like styles. Inspired by that, I created this site as a small gesture of gratitude to the Aventude team for giving us this opportunity. I wanted to present the feedback of my colleagues in a different and more creative way, which is why I built this with my own design ideas, with the help of Copilot of course.\n\nThank you once again, wholeheartedly. 🤍"
+  } ,
   {
     "id": 2,
     "name": "Gethmi Rathnayaka",
@@ -146,7 +145,7 @@
   },
   {
     "id": 30,
-    "name": "Harindu Hadithya",
-    "quote": ""
+    "name": "Maleesha Nuwanthi",
+    "quote": "The session was really nice, very entertaining as well as very helpful. Thank you so much Aventude team!"
   }
 ]

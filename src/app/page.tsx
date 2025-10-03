@@ -100,9 +100,30 @@ export default function Home() {
           </div>
 
           {/* Navigation - Guaranteed Space at Bottom */}
-          <div className="flex-shrink-0 w-full flex flex-col items-center gap-1 md:gap-2 pb-2 min-h-[60px] md:min-h-[80px]">
-            {/* Navigation Buttons */}
-            <div className="flex items-center justify-end gap-3 md:gap-4 w-full relative z-20">
+          <div className="flex-shrink-0 w-full pb-2 min-h-[40px] md:min-h-[50px]">
+            {/* Navigation Buttons and Page Indicators on Same Level */}
+            <div className="flex items-center justify-between w-full relative z-20">
+              {/* Empty space for balance */}
+              <div className="w-[88px] md:w-[104px]"></div>
+
+              {/* Page Indicators - Center */}
+              <div className="flex justify-center gap-2">
+                {Array.from({ length: totalPages }).map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentPage(index)}
+                    className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                      index === currentPage
+                        ? 'bg-[#081F42] w-6.5'
+                        : 'bg-gray-400 hover:bg-gray-600'
+                    }`}
+                    aria-label={`Go to page ${index + 1}`}
+                  />
+                ))}
+              </div>
+
+              {/* Navigation Buttons - Right Side */}
+              <div className="flex items-center gap-3 md:gap-4">
             <button
               onClick={handlePrevious}
               disabled={currentPage === 0}
@@ -140,23 +161,8 @@ export default function Home() {
                 <path d="M9 5l7 7-7 7"></path>
               </svg>
             </button>
-          </div>
-
-          {/* Page Indicator */}
-          <div className="flex justify-center gap-2 relative z-20">
-            {Array.from({ length: totalPages }).map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentPage(index)}
-                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                  index === currentPage
-                    ? 'bg-[#081F42] w-6.5'
-                    : 'bg-gray-400 hover:bg-gray-600'
-                }`}
-                aria-label={`Go to page ${index + 1}`}
-              />
-            ))}
-          </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -15,7 +15,7 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aventude Workshop - Software Engineering in the AI Era",
+  title: "Aventude Workshop",
   description: "Student feedback from Aventude's Software Engineering in the AI Era workshop",
 };
 

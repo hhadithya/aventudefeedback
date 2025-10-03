@@ -3,11 +3,13 @@
 import Image from 'next/image';
 import FloatingCircles from '../components/FloatingCircles';
 import ScrollDownIndicator from '../components/ScrollDownIndicator';
+import LoadingAnimation from '../components/LoadingAnimation';
 
 export default function Home() {
 
   return (
     <div className="min-h-screen bg-white text-gray-800 overflow-x-hidden">
+      <LoadingAnimation />
       <FloatingCircles />
       <ScrollDownIndicator />
       

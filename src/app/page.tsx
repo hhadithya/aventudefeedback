@@ -2,12 +2,14 @@
 
 import Image from 'next/image';
 import FloatingCircles from '../components/FloatingCircles';
+import ScrollDownIndicator from '../components/ScrollDownIndicator';
 
 export default function Home() {
 
   return (
     <div className="min-h-screen bg-white text-gray-800 overflow-x-hidden">
       <FloatingCircles />
+      <ScrollDownIndicator />
       
       {/* Header Section */}
       <header className="relative z-10 min-h-screen flex flex-col items-center justify-center px-8">

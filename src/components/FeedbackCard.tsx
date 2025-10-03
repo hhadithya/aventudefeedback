@@ -91,25 +91,6 @@ const FeedbackCard = ({ feedback, index }: FeedbackCardProps) => {
         />
       </div>
 
-      {/* Floating dots decoration */}
-      <div className="absolute top-4 right-4 flex gap-1 opacity-40">
-        {[0, 1, 2].map((i) => (
-          <motion.div
-            key={i}
-            className="w-1.5 h-1.5 rounded-full bg-gray-400"
-            animate={{
-              y: [0, -8, 0],
-              opacity: [0.4, 1, 0.4],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              delay: i * 0.2,
-            }}
-          />
-        ))}
-      </div>
-
       <div className="flex flex-col h-full relative z-10">
         <p className="text-gray-700 text-base leading-relaxed mb-4 flex-grow">
           &ldquo;{feedback.quote}&rdquo;

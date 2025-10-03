@@ -23,7 +23,7 @@ export default function Home() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  const cardsPerPage = isMobile ? 6 : 6;
+  const cardsPerPage = isMobile ? 4 : 6;
   const totalPages = Math.ceil(feedbackData.length / cardsPerPage);
 
   const currentFeedback = feedbackData.slice(
@@ -94,8 +94,8 @@ export default function Home() {
       <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-start px-2 sm:px-4 md:px-8 py-2 sm:py-3 md:py-6 relative z-10 overflow-hidden">
         <div className="max-w-6xl mx-auto w-full h-full flex flex-col">
           {/* Header - Fixed Space */}
-          <div className="flex-shrink-0 mb-1 sm:mb-2 md:mb-6">
-            <h2 className="text-xl md:text-3xl lg:text-4xl xl:text-5xl font-semibold text-center text-[#081F42] leading-tight">
+          <div className="flex-shrink-0 mb-1 sm:mb-2 md:mb-6 mt-6">
+            <h2 className="mb-2 text-xl md:text-3xl lg:text-4xl xl:text-5xl font-semibold text-center text-[#081F42] leading-tight">
               Thoughts That Shaped<br className="md:hidden" /> the Day
             </h2>
           </div>

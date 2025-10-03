@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import FloatingCircles from '../components/FloatingCircles';
 import LoadingAnimation from '../components/LoadingAnimation';
@@ -9,7 +9,21 @@ import feedbackData from '../data/feedback.json';
 
 export default function Home() {
   const [currentPage, setCurrentPage] = useState(0);
-  const cardsPerPage = 6;
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Check if mobile on mount and resize
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const cardsPerPage = isMobile ? 3 : 6;
   const totalPages = Math.ceil(feedbackData.length / cardsPerPage);
 
   const currentFeedback = feedbackData.slice(
@@ -87,7 +101,7 @@ export default function Home() {
           </div>
           
           {/* Cards Grid - Controlled Height */}
-          <div className="flex-1 mb-2 md:mb-4 min-h-0">
+          <div className="flex-1 mb-3 md:mb-0 min-h-0">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-6 w-full h-full p-2 md:p-4 pr-0 md:pr-0 content-start">
               {currentFeedback.map((feedback, index) => (
                 <FeedbackCard
@@ -101,20 +115,20 @@ export default function Home() {
 
           {/* Navigation - Guaranteed Space at Bottom */}
           <div className="flex-shrink-0 w-full pb-2 min-h-[40px] md:min-h-[50px]">
-            {/* Navigation Buttons and Page Indicators on Same Level */}
-            <div className="flex items-center justify-between w-full relative z-20">
-              {/* Empty space for balance */}
-              <div className="w-[88px] md:w-[104px]"></div>
+            {/* Mobile: Only Page Indicators (Center) | Desktop: Indicators + Arrow Buttons */}
+            <div className="flex items-center justify-center md:justify-between w-full relative z-20">
+              {/* Empty space for balance - Desktop only */}
+              <div className="hidden md:block w-[104px]"></div>
 
-              {/* Page Indicators - Center */}
+              {/* Page Indicators - Always Center */}
               <div className="flex justify-center gap-2">
                 {Array.from({ length: totalPages }).map((_, index) => (
                   <button
                     key={index}
                     onClick={() => setCurrentPage(index)}
-                    className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                    className={`w-3 h-3 md:w-2.5 md:h-2.5 rounded-full transition-all duration-300 ${
                       index === currentPage
-                        ? 'bg-[#081F42] w-6.5'
+                        ? 'bg-[#081F42] w-7 md:w-6.5'
                         : 'bg-gray-400 hover:bg-gray-600'
                     }`}
                     aria-label={`Go to page ${index + 1}`}
@@ -122,45 +136,45 @@ export default function Home() {
                 ))}
               </div>
 
-              {/* Navigation Buttons - Right Side */}
-              <div className="flex items-center gap-3 md:gap-4">
-            <button
-              onClick={handlePrevious}
-              disabled={currentPage === 0}
-              className="group flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
-              aria-label="Previous page"
-            >
-              <svg
-                className="w-4 h-4 md:w-5 md:h-5 text-gray-700 group-hover:-translate-x-1 transition-transform duration-300"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path d="M15 19l-7-7 7-7"></path>
-              </svg>
-            </button>
+              {/* Navigation Buttons - Desktop Only */}
+              <div className="hidden md:flex items-center gap-4">
+                <button
+                  onClick={handlePrevious}
+                  disabled={currentPage === 0}
+                  className="group flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
+                  aria-label="Previous page"
+                >
+                  <svg
+                    className="w-4 h-4 md:w-5 md:h-5 text-gray-700 group-hover:-translate-x-1 transition-transform duration-300"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path d="M15 19l-7-7 7-7"></path>
+                  </svg>
+                </button>
 
-            <button
-              onClick={handleNext}
-              disabled={currentPage === totalPages - 1}
-              className="group flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
-              aria-label="Next page"
-            >
-              <svg
-                className="w-4 h-4 md:w-5 md:h-5 text-gray-700 group-hover:translate-x-1 transition-transform duration-300"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path d="M9 5l7 7-7 7"></path>
-              </svg>
-            </button>
+                <button
+                  onClick={handleNext}
+                  disabled={currentPage === totalPages - 1}
+                  className="group flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
+                  aria-label="Next page"
+                >
+                  <svg
+                    className="w-4 h-4 md:w-5 md:h-5 text-gray-700 group-hover:translate-x-1 transition-transform duration-300"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </button>
               </div>
             </div>
           </div>

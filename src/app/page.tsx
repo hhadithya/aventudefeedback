@@ -79,7 +79,7 @@ export default function Home() {
       {/* Feedback Section - Full Screen */}
       <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-start px-4 md:px-8 py-3 md:py-6 relative z-10 overflow-hidden">
         <div className="max-w-6xl mx-auto w-full flex flex-col items-center h-full">
-          <h2 className="text-lg md:text-3xl lg:text-4xl xl:text-5xl font-semibold text-center text-[#081F42] mb-2 md:mb-6 leading-tight flex-shrink-0">
+          <h2 className="text-xl md:text-3xl lg:text-4xl xl:text-5xl font-semibold text-center text-[#081F42] mb-2 md:mb-6 leading-tight flex-shrink-0">
             Thoughts That Shaped<br className="md:hidden" /> the Day
           </h2>
           

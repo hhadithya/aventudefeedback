@@ -80,7 +80,7 @@ export default function Home() {
       <section className="snap-start snap-always h-[100vh] flex flex-col px-8 py-8 relative z-10 overflow-hidden">
         <div className="max-w-6xl mx-auto w-full h-full flex flex-col">
           <h2 className="text-4xl md:text-5xl font-semibold text-center mb-8 text-gray-900 flex-shrink-0">
-            Voices of Transformation
+            Thoughts That Shaped the Day
           </h2>
           
           <div className="flex-1 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">

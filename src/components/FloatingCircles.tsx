@@ -6,7 +6,7 @@ const FloatingCircles = () => {
   const circles = [
     {
       size: 400,
-      color: 'bg-pink-300/65',
+      color: 'bg-[#df3552]/65',
       blur: 'blur-[120px]',
       initial: { x: -100, y: -50 },
       animate: {
@@ -19,7 +19,7 @@ const FloatingCircles = () => {
     },
     {
       size: 450,
-      color: 'bg-purple-300/70',
+      color: 'bg-[#9c3066]/50',
       blur: 'blur-[140px]',
       initial: { x: 100, y: 0 },
       animate: {
@@ -32,7 +32,7 @@ const FloatingCircles = () => {
     },
     {
       size: 350,
-      color: 'bg-blue-300/65',
+      color: 'bg-[#ccc1d6]/65',
       blur: 'blur-[110px]',
       initial: { x: 0, y: 100 },
       animate: {
@@ -45,7 +45,7 @@ const FloatingCircles = () => {
     },
     {
       size: 380,
-      color: 'bg-pink-200/75',
+      color: 'bg-[#663592]/55',
       blur: 'blur-[115px]',
       initial: { x: 50, y: -100 },
       animate: {
@@ -58,7 +58,7 @@ const FloatingCircles = () => {
     },
     {
       size: 420,
-      color: 'bg-purple-200/70',
+      color: 'bg-[#382bc1]/50',
       blur: 'blur-[130px]',
       initial: { x: -80, y: 80 },
       animate: {
@@ -71,7 +71,7 @@ const FloatingCircles = () => {
     },
     {
       size: 320,
-      color: 'bg-blue-200/70',
+      color: 'bg-[#ccc1d6]/70',
       blur: 'blur-[100px]',
       initial: { x: 120, y: 60 },
       animate: {

@@ -75,12 +75,12 @@ const FeedbackCard = ({ feedback, index }: FeedbackCardProps) => {
         animate={isVisible ? 'visible' : 'hidden'}
         variants={animationVariants}
         whileHover={{ 
-          scale: 1.05,
-          rotateY: 5,
-          rotateX: 5,
+          scale: 1.02,
+          rotateY: 2,
+          rotateX: 2,
           transition: { duration: 0.3 }
         }}
-        className="bg-white/40 backdrop-blur-xl border border-white/50 rounded-2xl p-4 md:p-6 shadow-lg hover:shadow-2xl transition-shadow duration-300 relative overflow-hidden group h-[200px] md:h-[240px] flex flex-col"
+        className="bg-white/40 backdrop-blur-xl border border-white/50 rounded-2xl p-3 md:p-6 shadow-lg hover:shadow-2xl transition-shadow duration-300 relative overflow-hidden group h-[150px] md:h-[240px] flex flex-col"
         style={{
           transformStyle: 'preserve-3d',
           perspective: '1000px',
@@ -99,7 +99,7 @@ const FeedbackCard = ({ feedback, index }: FeedbackCardProps) => {
 
         <div className="flex flex-col h-full relative z-10">
           <div className="flex-grow overflow-hidden">
-            <p className="text-gray-700 text-sm md:text-base leading-relaxed line-clamp-5 md:line-clamp-6">
+            <p className="text-gray-700 text-xs md:text-base leading-snug md:leading-relaxed line-clamp-4 md:line-clamp-6">
               &ldquo;{feedback.quote}&rdquo;
             </p>
           </div>
@@ -107,13 +107,13 @@ const FeedbackCard = ({ feedback, index }: FeedbackCardProps) => {
           {isLongContent && (
             <button
               onClick={() => setIsModalOpen(true)}
-              className="text-xs md:text-sm text-gray-600 hover:text-gray-900 font-medium mt-2 self-start transition-colors duration-200 hover:underline"
+              className="text-[10px] md:text-sm text-gray-600 hover:text-gray-900 font-medium mt-1 md:mt-2 self-start transition-colors duration-200 hover:underline"
             >
               See more
             </button>
           )}
           
-          <p className="text-gray-900 font-medium text-xs md:text-sm mt-3 md:mt-4">
+          <p className="text-gray-900 font-medium text-[10px] md:text-sm mt-2 md:mt-4">
             — {feedback.name}
           </p>
         </div>

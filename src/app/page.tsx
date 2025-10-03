@@ -77,14 +77,14 @@ export default function Home() {
       </section>
 
       {/* Feedback Section - Full Screen */}
-      <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-center px-4 md:px-8 py-4 md:py-6 relative z-10 overflow-hidden">
-        <div className="max-w-6xl mx-auto w-full flex flex-col items-center justify-between h-full py-8">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-semibold text-center text-[#081F42] mb-6">
-            Thoughts That Shaped the Day
+      <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-start px-4 md:px-8 py-3 md:py-6 relative z-10 overflow-hidden">
+        <div className="max-w-6xl mx-auto w-full flex flex-col items-center h-full">
+          <h2 className="text-lg md:text-3xl lg:text-4xl xl:text-5xl font-semibold text-center text-[#081F42] mb-2 md:mb-6 leading-tight flex-shrink-0">
+            Thoughts That Shaped<br className="md:hidden" /> the Day
           </h2>
           
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 lg:gap-6 w-full content-start">
+          {/* Cards Grid - Limited height on mobile */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-6 w-full flex-1 p-2 md:p-4">
             {currentFeedback.map((feedback, index) => (
               <FeedbackCard
                 key={feedback.id}
@@ -94,8 +94,8 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Navigation and Page Indicator Container */}
-          <div className="w-full flex flex-col items-center gap-3 mt-6">
+          {/* Navigation and Page Indicator Container - Fixed at bottom */}
+          <div className="w-full flex flex-col items-center gap-2 md:gap-3 flex-shrink-0 pb-2 h-16 md:h-20 justify-end">
             {/* Navigation Buttons */}
             <div className="flex items-center justify-end gap-3 md:gap-4 w-full relative z-20">
             <button

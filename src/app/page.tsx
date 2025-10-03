@@ -153,6 +153,70 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Footer Section - Full Screen */}
+      <section className="snap-start snap-always h-[100vh] flex flex-col items-end justify-end relative z-10">
+        <div className="w-full bg-white/40 backdrop-blur-xl border-t border-white/50 rounded-t-[60px] shadow-2xl p-12 md:p-16">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8 max-w-7xl mx-auto">
+            
+            {/* Left Side - Content */}
+            <div className="flex-1 text-left">
+              <h2 className="text-3xl md:text-4xl font-semibold mb-4 text-gray-900">
+                With Gratitude
+              </h2>
+              
+              <div className="space-y-3 text-base text-gray-700 leading-relaxed max-w-2xl">
+                <p>
+                  We extend our heartfelt gratitude to the <span className="font-semibold text-gray-900">Aventude team</span> for organizing this incredible workshop on Software Engineering in the AI Era.
+                </p>
+                
+                <p>
+                  Your dedication, expertise, and passion for empowering the next generation of engineers have truly inspired us.
+                </p>
+                
+                <p className="text-lg font-semibold text-gray-900 pt-3">
+                  Thank you, from the hearts of
+                </p>
+                
+                <p className="text-xl md:text-2xl font-bold bg-gradient-to-r from-[#df3552] via-[#9c3066] to-[#663592] bg-clip-text text-transparent">
+                  Batch 22
+                </p>
+                
+                <p className="text-sm text-gray-700">
+                  Faculty of Information Technology<br />
+                  University of Moratuwa
+                </p>
+              </div>
+
+              {/* Decorative Elements */}
+              <div className="mt-6 flex gap-2">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <div
+                    key={i}
+                    className="w-2 h-2 rounded-full animate-pulse"
+                    style={{
+                      backgroundColor: ['#df3552', '#9c3066', '#663592', '#382bc1', '#ccc1d6'][i],
+                      animationDelay: `${i * 0.2}s`,
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Right Side - Logo */}
+            <div className="flex-shrink-0">
+              <Image
+                src="/Images/batch-logo.png"
+                alt="B22 Batch Logo"
+                width={280}
+                height={280}
+                className="object-contain"
+              />
+            </div>
+
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }

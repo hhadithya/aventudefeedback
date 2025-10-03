@@ -1,32 +1,137 @@
 [
   {
     "id": 1,
-    "name": "Sarah Chen",
-    "quote": "This workshop completely changed my perspective on software engineering. The AI integration examples were mind-blowing!"
+    "name": "Maleesha Nuwanthi",
+    "quote": "The session was really nice, very entertaining as well as very helpful. Thank you so much Aventude team!"
   },
   {
     "id": 2,
-    "name": "Marcus Johnson",
-    "quote": "Practical insights that I can immediately apply at work. The hands-on AI coding sessions were incredible."
+    "name": "Gethmi Rathnayaka",
+    "quote": "The session gave us some insight into how a project works in practice as we got to interact with the product owner as our client. Using AI assistance in developing is often stigmatized and this workshop gave us an opportunity to understand that it's in our best interest to learn how to use AI assistance meaningfully. The session was engaging and insightful. Thank you all for the amazing experience."
   },
   {
     "id": 3,
-    "name": "Elena Rodriguez",
-    "quote": "Aventude delivered exactly what we needed - cutting-edge AI tools and real-world applications."
+    "name": "Greshani Herath",
+    "quote": "That was such a great session—definitely the best one I've attended so far! The icebreaker really helped us feel more energized, and your team was so friendly and thoughtful. We felt really lucky to be there."
   },
   {
     "id": 4,
-    "name": "David Kim",
-    "quote": "Outstanding curriculum design. My students learned more in this workshop than in an entire semester."
+    "name": "Lakshan Roshana",
+    "quote": "Valuable, meaningful experience and learn about a new face of prompt engineering. And also learn more about how AI tools are used in development, and how it is used in the industry. Thank you this opportunity. Again this is a very good experience for me..."
   },
   {
     "id": 5,
-    "name": "Priya Patel",
-    "quote": "The perfect blend of theory and practice. I'm now implementing AI solutions with confidence."
+    "name": "Nivethan Rajendran",
+    "quote": "I am from Group No. 8. I have attended a couple of workshops organized by companies, but this workshop felt completely different. I really enjoyed the group activity that was organized. Within 40 minutes, we made a bunch of quick decisions. At the last minute, we thought the project wouldn't work well, but we still managed to submit it. I was really excited when our group was included in the top 3 list. Actually, my teammates and I know the mistakes we made. One thing I definitely need to say is that I personally like the culture you bring. I don't know whether this is a coincidence or not, but I have also applied to Aventude in our faculty internship program. Whether I secure it or not, I was truly inspired again by the culture! But there's one thing I missed: during the presentation, I had a question but didn't ask it because I got distracted. The question was: If you were to reset your career as a third-year undergraduate with your current experience, what would be your career plan to become a Software Engineer?"
   },
   {
     "id": 6,
-    "name": "Alex Thompson",
-    "quote": "Game-changing insights for building AI-powered products. Highly recommend to any tech professional."
+    "name": "Vishwa Jayasankha",
+    "quote": "Really valueble session on working with AI. Got to learn where the industry is headed and the skills should be learned. It was fun and interactive. Didn't feel the time fly."
+  },
+  {
+    "id": 7,
+    "name": "Dhanuja Surasingha",
+    "quote": "Honestly, an unexpected and unforgettable experience and was never boring and had lot of fun while learning a lot too. Aventude team was next level."
+  },
+  {
+    "id": 8,
+    "name": "Shireen Shamil",
+    "quote": "I'm honestly saying that this is the workshop that the best one in my life I participated. Because most of the I'm sleepy within 10 mins when the workshops starts, But today until the 2.30pm I didn't even check time also because of the interest in the workshop and the eagerness that we need to win the dinner. Finally we did it. And really thank you to aventude and the team for done this interesting workshop. We are really enjoyed our time and your workshop."
+  },
+  {
+    "id": 9,
+    "name": "Ishan Hansaka",
+    "quote": "It was a great session. Ice breaker session was superb. Also we learn lot of things of AI driven development and get know how important it is. Thank you Aventude team to giving such opportunity and experience to us."
+  },
+  {
+    "id": 10,
+    "name": "Janith Aberathna",
+    "quote": "The session was a lot of fun and offered great insights into the industry. Really enjoyed the engaging format and practical takeaways."
+  },
+  {
+    "id": 11,
+    "name": "Thilinika Evanthi",
+    "quote": "It was a good session and a new experience. Lots of fun and I learned so many things."
+  },
+  {
+    "id": 12,
+    "name": "Sahan Weerasinghe",
+    "quote": "It was an amazing session where we gained valuable insights into Software Engineering in the AI era. The session was highly engaging, energetic, and truly enjoyable. A big thank you to Aventude for organizing and providing us with such a valuable learning experience."
+  },
+  {
+    "id": 13,
+    "name": "Gimhani Jayamanna",
+    "quote": "The industry workshop was really fun and engaging. It wasn't boring at all, and I got to experience the importance of time management and team collaboration."
+  },
+  {
+    "id": 14,
+    "name": "Kasun Shakthi",
+    "quote": "Really good opportunity to manage challenge"
+  },
+  {
+    "id": 15,
+    "name": "Asitha Udara",
+    "quote": "Excellent and highly engaging session. The hands on Citrus activity was particularly valuable in understanding AI-assisted development in practice. Our team thoroughly enjoyed the group work and we're excited about the dinner opportunity with the co-founders. Thank you for an inspiring and practical workshop!"
+  },
+  {
+    "id": 16,
+    "name": "Vijayanga Dissanayaka",
+    "quote": "That fun time, after aventude become one of my dream company"
+  },
+  {
+    "id": 17,
+    "name": "Eshan Senadhi",
+    "quote": "The session was a lot of fun and offered great insights into the industry. It also gave us valuable experience in group work through the project, and we learned how to use AI efficiently to support our tasks and ideas."
+  },
+  {
+    "id": 18,
+    "name": "Rashmi Senavirathna",
+    "quote": "Today's workshop was engaging and informative, making time fly by while we gained valuable new insights"
+  },
+  {
+    "id": 19,
+    "name": "Nipun Yasas",
+    "quote": "Today's experience was truly amazing. Rather than having games only about technology, it was great to have fun activities around common things like identifying nostalgic tunes, emojis, etc. I never felt bored throughout the entire workshop. Thank you for the truly amazing experience and for the food!"
+  },
+  {
+    "id": 20,
+    "name": "Lasitha Hasaranga",
+    "quote": "It's a really nice session. There is lot of experience during the 4 hours, Little ddisappointed we haven't much time to impement frontend. However its very collaborative and nice session.."
+  },
+  {
+    "id": 21,
+    "name": "Indumini De Alwis",
+    "quote": "Today's session was really engaging and interactive. The icebreaker activity was so entertaining and set a fun tone for the workshop. I was so focused that I didn't even realize the time until 2.30 pm! The tasks given were very practical, and we were able to learn so many new things from them. Overall, it was a valuable and enjoyable learning experience."
+  },
+  {
+    "id": 22,
+    "name": "Senthalan Kanesapathy",
+    "quote": "It was an awesome session since the energetic shout out and joyful ice-breaker, till tasty end. valuable insights on past-current-future journey of IT industry shaped our thought process to be aligned with reality. Hands-on experience with supportive staffs was the crown."
+  },
+  {
+    "id": 23,
+    "name": "Janani Amarasiri",
+    "quote": "It was a really good workshop. The most valuable thing was working as a team. We shared our knowledge, problems and solutions, experiences with each other. I thank you Aventude team for this great opportunity."
+  },
+  {
+    "id": 24,
+    "name": "Sajidha Huzair",
+    "quote": "It was super engaging, made me think this is how you can represent your company rather than ads or just words. Really fell in love with what you all do as a team. Looking forward to keeping in touch. Thank you so much for spending your time with us."
+  },
+  {
+    "id": 25,
+    "name": "Kalana madhumaka",
+    "quote": "This event was unique , fun and so informative. Loved it from the beginning and it was so successful. Thank you aventude and our organizers ❤"
+  },
+  {
+    "id": 26,
+    "name": "Thisal Thewmika",
+    "quote": "It was great workshop and great opportunity to  improve our team work ability. We learned a lot. Thank you very much to Aventude team for gave us this opportunity"
+  },
+  {
+    "id": 27,
+    "name": "Rakeeb Rizvi",
+    "quote": "Love the fact that you guys were open about using AI inside the company and being honest about what is expected from a intern or a developer 🫶🏻"
   }
 ]

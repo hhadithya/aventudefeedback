@@ -14,7 +14,11 @@ interface FeedbackCardProps {
 
 const FeedbackCard = ({ feedback, index }: FeedbackCardProps) => {
   const [isVisible, setIsVisible] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+
+  // Check if content is too long (more than ~150 characters)
+  const isLongContent = feedback.quote.length > 150;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -74,7 +78,7 @@ const FeedbackCard = ({ feedback, index }: FeedbackCardProps) => {
         rotateX: 5,
         transition: { duration: 0.3 }
       }}
-      className="bg-white/40 backdrop-blur-xl border border-white/50 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-shadow duration-300 relative overflow-hidden group"
+      className="bg-white/40 backdrop-blur-xl border border-white/50 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-shadow duration-300 relative overflow-hidden group h-[280px] flex flex-col"
       style={{
         transformStyle: 'preserve-3d',
         perspective: '1000px',
@@ -92,10 +96,24 @@ const FeedbackCard = ({ feedback, index }: FeedbackCardProps) => {
       </div>
 
       <div className="flex flex-col h-full relative z-10">
-        <p className="text-gray-700 text-base leading-relaxed mb-4 flex-grow">
-          &ldquo;{feedback.quote}&rdquo;
-        </p>
-        <p className="text-gray-900 font-medium text-sm">
+        <div className="flex-grow overflow-hidden">
+          <p className={`text-gray-700 text-base leading-relaxed ${
+            !isExpanded && isLongContent ? 'line-clamp-6' : ''
+          }`}>
+            &ldquo;{feedback.quote}&rdquo;
+          </p>
+        </div>
+        
+        {isLongContent && (
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="text-sm text-gray-600 hover:text-gray-900 font-medium mt-2 self-start transition-colors duration-200"
+          >
+            {isExpanded ? 'See less' : 'See more'}
+          </button>
+        )}
+        
+        <p className="text-gray-900 font-medium text-sm mt-4">
           — {feedback.name}
         </p>
       </div>

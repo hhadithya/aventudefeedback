@@ -80,7 +80,7 @@ export default function Home() {
       <section className="snap-start h-screen flex flex-col items-center justify-center px-8 py-16 relative z-10">
         <div className="max-w-6xl mx-auto w-full">
           <h2 className="text-4xl md:text-5xl font-semibold text-center mb-16 text-gray-900">
-            Voices of Transformation
+            Thoughts that Shaped the Day
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">

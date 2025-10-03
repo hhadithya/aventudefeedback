@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
+import FeedbackModal from './FeedbackModal';
 
 interface FeedbackCardProps {
   feedback: {
@@ -14,7 +15,7 @@ interface FeedbackCardProps {
 
 const FeedbackCard = ({ feedback, index }: FeedbackCardProps) => {
   const [isVisible, setIsVisible] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
   // Check if content is too long (more than ~150 characters)
@@ -67,68 +68,75 @@ const FeedbackCard = ({ feedback, index }: FeedbackCardProps) => {
   };
 
   return (
-    <motion.div
-      ref={cardRef}
-      initial="hidden"
-      animate={isVisible ? 'visible' : 'hidden'}
-      variants={animationVariants}
-      whileHover={{ 
-        scale: 1.05,
-        rotateY: 5,
-        rotateX: 5,
-        transition: { duration: 0.3 }
-      }}
-      className="bg-white/40 backdrop-blur-xl border border-white/50 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-shadow duration-300 relative overflow-hidden group h-[280px] flex flex-col"
-      style={{
-        transformStyle: 'preserve-3d',
-        perspective: '1000px',
-      }}
-    >
-      {/* Gradient shimmer effect on hover */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-        <div 
-          className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-          style={{
-            animation: 'shimmer 2s infinite',
-            backgroundSize: '200% 100%',
-          }}
-        />
-      </div>
+    <>
+      <motion.div
+        ref={cardRef}
+        initial="hidden"
+        animate={isVisible ? 'visible' : 'hidden'}
+        variants={animationVariants}
+        whileHover={{ 
+          scale: 1.05,
+          rotateY: 5,
+          rotateX: 5,
+          transition: { duration: 0.3 }
+        }}
+        className="bg-white/40 backdrop-blur-xl border border-white/50 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-shadow duration-300 relative overflow-hidden group h-[280px] flex flex-col"
+        style={{
+          transformStyle: 'preserve-3d',
+          perspective: '1000px',
+        }}
+      >
+        {/* Gradient shimmer effect on hover */}
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <div 
+            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+            style={{
+              animation: 'shimmer 2s infinite',
+              backgroundSize: '200% 100%',
+            }}
+          />
+        </div>
 
-      <div className="flex flex-col h-full relative z-10">
-        <div className="flex-grow overflow-hidden">
-          <p className={`text-gray-700 text-base leading-relaxed ${
-            !isExpanded && isLongContent ? 'line-clamp-6' : ''
-          }`}>
-            &ldquo;{feedback.quote}&rdquo;
+        <div className="flex flex-col h-full relative z-10">
+          <div className="flex-grow overflow-hidden">
+            <p className="text-gray-700 text-base leading-relaxed line-clamp-6">
+              &ldquo;{feedback.quote}&rdquo;
+            </p>
+          </div>
+          
+          {isLongContent && (
+            <button
+              onClick={() => setIsModalOpen(true)}
+              className="text-sm text-gray-600 hover:text-gray-900 font-medium mt-2 self-start transition-colors duration-200 hover:underline"
+            >
+              See more
+            </button>
+          )}
+          
+          <p className="text-gray-900 font-medium text-sm mt-4">
+            — {feedback.name}
           </p>
         </div>
-        
-        {isLongContent && (
-          <button
-            onClick={() => setIsExpanded(!isExpanded)}
-            className="text-sm text-gray-600 hover:text-gray-900 font-medium mt-2 self-start transition-colors duration-200"
-          >
-            {isExpanded ? 'See less' : 'See more'}
-          </button>
-        )}
-        
-        <p className="text-gray-900 font-medium text-sm mt-4">
-          — {feedback.name}
-        </p>
-      </div>
 
-      <style jsx>{`
-        @keyframes shimmer {
-          0% {
-            background-position: -200% 0;
+        <style jsx>{`
+          @keyframes shimmer {
+            0% {
+              background-position: -200% 0;
+            }
+            100% {
+              background-position: 200% 0;
+            }
           }
-          100% {
-            background-position: 200% 0;
-          }
-        }
-      `}</style>
-    </motion.div>
+        `}</style>
+      </motion.div>
+
+      {/* Modal */}
+      <FeedbackModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        feedback={feedback}
+      />
+    </>
   );
 };
 

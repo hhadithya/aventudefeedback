@@ -117,10 +117,10 @@ export default function Home() {
       </section>
 
       {/* Feedback Section - Full Screen */}
-      <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-start px-2 sm:px-4 md:px-8 py-2 sm:py-3 md:py-6 relative z-10 overflow-hidden">
+      <section className="snap-start snap-always h-[100vh] flex flex-col items-center justify-start px-2 sm:px-4 md:px-8 py-2 sm:py-3 md:py-6 relative z-10 overflow-hidden" >
         <div className="max-w-6xl mx-auto w-full h-full flex flex-col">
           {/* Header - Fixed Space */}
-          <div className="flex-shrink-0 mb-1 sm:mb-2 md:mb-4 mt-5">
+          <div className="flex-shrink-0 mb-4 sm:mb-2 md:mb-5 md:mt-8 mt-8">
             <h2 className="text-xl md:text-3xl lg:text-4xl xl:text-5xl font-semibold text-center text-[#081F42] leading-tight">
               Thoughts That Shaped<br className="md:hidden" /> the Day
             </h2>
@@ -147,75 +147,75 @@ export default function Home() {
           {/* Navigation - Guaranteed Space at Bottom */}
           <div className="flex-shrink-0 w-full min-h-[24px] sm:min-h-[32px] md:min-h-[50px] md:pt-12 lg:pt-0 sm:pt-0">
             {/* Mobile: Card Counter + Swipe Hint | Desktop: Indicators + Arrow Buttons */}
-            <div className="flex items-center justify-center md:justify-between w-full relative z-20">
+            <div className="flex items-center justify-center md:justify-between w-full relative z-20 max-[500px]:-mt-[70px]">
               {/* Empty space for balance - Desktop only */}
               <div className="hidden md:block w-[104px]"></div>
 
               {/* Mobile: Card Counter */}
               <div className="md:hidden flex flex-col items-center gap-1">
-                <div className="bg-white/40 backdrop-blur-xl border border-white/50 rounded-full px-3 py-1 shadow-lg">
-                  <span className="text-sm font-medium text-[#081F42]">
-                    {currentPage + 1} / {totalPages}
-                  </span>
-                </div>
-                <p className="text-xs text-gray-600">Swipe to navigate</p>
+              <div className="bg-white/40 backdrop-blur-xl border border-white/50 rounded-full px-3 py-1 shadow-lg">
+                <span className="text-sm font-medium text-[#081F42]">
+                {currentPage + 1} / {totalPages}
+                </span>
+              </div>
+              <p className="text-xs text-gray-600">Swipe to navigate</p>
               </div>
 
               {/* Desktop: Page Indicators */}
               <div className="hidden md:flex justify-center gap-2">
-                {Array.from({ length: totalPages }).map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setCurrentPage(index)}
-                    className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                      index === currentPage
-                        ? 'bg-[#081F42] w-6.5'
-                        : 'bg-gray-400 hover:bg-gray-600'
-                    }`}
-                    aria-label={`Go to page ${index + 1}`}
-                  />
-                ))}
+              {Array.from({ length: totalPages }).map((_, index) => (
+                <button
+                key={index}
+                onClick={() => setCurrentPage(index)}
+                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                  index === currentPage
+                  ? 'bg-[#081F42] w-6.5'
+                  : 'bg-gray-400 hover:bg-gray-600'
+                }`}
+                aria-label={`Go to page ${index + 1}`}
+                />
+              ))}
               </div>
 
               {/* Navigation Buttons - Desktop Only */}
               <div className="hidden md:flex items-center gap-4">
-                <button
-                  onClick={handlePrevious}
-                  disabled={currentPage === 0}
-                  className="group flex items-center justify-center w-10 h-10 md:w-10 md:h-10 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
-                  aria-label="Previous page"
+              <button
+                onClick={handlePrevious}
+                disabled={currentPage === 0}
+                className="group flex items-center justify-center w-10 h-10 md:w-10 md:h-10 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
+                aria-label="Previous page"
+              >
+                <svg
+                className="w-4 h-4 md:w-5 md:h-5 text-gray-700 group-hover:-translate-x-1 transition-transform duration-300"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
                 >
-                  <svg
-                    className="w-4 h-4 md:w-5 md:h-5 text-gray-700 group-hover:-translate-x-1 transition-transform duration-300"
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path d="M15 19l-7-7 7-7"></path>
-                  </svg>
-                </button>
+                <path d="M15 19l-7-7 7-7"></path>
+                </svg>
+              </button>
 
-                <button
-                  onClick={handleNext}
-                  disabled={currentPage === totalPages - 1}
-                  className="group flex items-center justify-center w-10 h-10 md:w-10 md:h-10 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
-                  aria-label="Next page"
+              <button
+                onClick={handleNext}
+                disabled={currentPage === totalPages - 1}
+                className="group flex items-center justify-center w-10 h-10 md:w-10 md:h-10 bg-white/40 backdrop-blur-xl border border-white/50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 disabled:hover:scale-100"
+                aria-label="Next page"
+              >
+                <svg
+                className="w-4 h-4 md:w-5 md:h-5 text-gray-700 group-hover:translate-x-1 transition-transform duration-300"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
                 >
-                  <svg
-                    className="w-4 h-4 md:w-5 md:h-5 text-gray-700 group-hover:translate-x-1 transition-transform duration-300"
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path d="M9 5l7 7-7 7"></path>
-                  </svg>
-                </button>
+                <path d="M9 5l7 7-7 7"></path>
+                </svg>
+              </button>
               </div>
             </div>
           </div>

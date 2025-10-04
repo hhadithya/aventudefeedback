@@ -10,6 +10,8 @@ import feedbackData from '../data/feedback.json';
 export default function Home() {
   const [currentPage, setCurrentPage] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [touchStart, setTouchStart] = useState(0);
+  const [touchEnd, setTouchEnd] = useState(0);
 
   // Check if mobile on mount and resize
   useEffect(() => {
@@ -39,6 +41,30 @@ export default function Home() {
 
   const handlePrevious = () => {
     if (currentPage > 0) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
+  // Swipe detection functions
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+
+    if (isLeftSwipe && currentPage < totalPages - 1) {
+      setCurrentPage(currentPage + 1);
+    }
+    if (isRightSwipe && currentPage > 0) {
       setCurrentPage(currentPage - 1);
     }
   };
@@ -102,7 +128,12 @@ export default function Home() {
           
           {/* Cards Grid - Controlled Height */}
           <div className="flex-1 min-h-0 overflow-y-auto md:overflow-y-visible">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-6 w-full h-full p-1 sm:p-2 md:p-4 pr-0 md:pr-0 content-start">
+            <div 
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-6 w-full h-full p-1 sm:p-2 md:p-4 pr-0 md:pr-0 content-start"
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+            >
               {currentFeedback.map((feedback, index) => (
                 <FeedbackCard
                   key={feedback.id}
@@ -115,20 +146,30 @@ export default function Home() {
 
           {/* Navigation - Guaranteed Space at Bottom */}
           <div className="flex-shrink-0 w-full min-h-[24px] sm:min-h-[32px] md:min-h-[50px] md:pt-12 lg:pt-0 sm:pt-0">
-            {/* Mobile: Only Page Indicators (Center) | Desktop: Indicators + Arrow Buttons */}
+            {/* Mobile: Card Counter + Swipe Hint | Desktop: Indicators + Arrow Buttons */}
             <div className="flex items-center justify-center md:justify-between w-full relative z-20">
               {/* Empty space for balance - Desktop only */}
               <div className="hidden md:block w-[104px]"></div>
 
-              {/* Page Indicators - Always Center */}
-              <div className="flex justify-center gap-2">
+              {/* Mobile: Card Counter */}
+              <div className="md:hidden flex flex-col items-center gap-1">
+                <div className="bg-white/40 backdrop-blur-xl border border-white/50 rounded-full px-3 py-1 shadow-lg">
+                  <span className="text-sm font-medium text-[#081F42]">
+                    {currentPage + 1} / {totalPages}
+                  </span>
+                </div>
+                <p className="text-xs text-gray-600">Swipe to navigate</p>
+              </div>
+
+              {/* Desktop: Page Indicators */}
+              <div className="hidden md:flex justify-center gap-2">
                 {Array.from({ length: totalPages }).map((_, index) => (
                   <button
                     key={index}
                     onClick={() => setCurrentPage(index)}
-                    className={`w-3 h-3 md:w-2.5 md:h-2.5 rounded-full transition-all duration-300 ${
+                    className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
                       index === currentPage
-                        ? 'bg-[#081F42] w-7 md:w-6.5'
+                        ? 'bg-[#081F42] w-6.5'
                         : 'bg-gray-400 hover:bg-gray-600'
                     }`}
                     aria-label={`Go to page ${index + 1}`}
